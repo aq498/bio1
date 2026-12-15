@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIO PULSE · Form 3 Biology Term 1 Mastery Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Top Navigation / HUD -->
+  <header class="topbar">
+    <div class="brand" id="btnHomeLogo" role="button" tabindex="0">
+      <div class="brand-mark">B1</div>
+      <div>
+        <div class="brand-title">BIO PULSE</div>
+        <div class="brand-sub">Form 3 Biology · Term 1 Mastery</div>
+      </div>
+    </div>
+
+    <div class="hud-stats">
+      <div class="hud-pill" title="Total Mastery XP">
+        <span class="hud-label">XP</span>
+        <strong id="hudXp">0</strong>
+      </div>
+      <div class="hud-pill" title="Current Streak">
+        <span class="hud-label">STREAK</span>
+        <strong id="hudStreak">0</strong>
+      </div>
+      <div class="hud-pill hud-weak" id="btnOpenWeak" role="button" tabindex="0" title="Review missed questions">
+        <span class="hud-label">WEAK SPOTS</span>
+        <strong id="hudWeak">0</strong>
+      </div>
+      <button class="icon-btn" id="btnLesMis" title="Toggle Les Misérables memory cues">LM: ON</button>
+      <button class="icon-btn" id="btnSound" title="Toggle sound effects">SFX: ON</button>
+      <button class="icon-btn ghost" id="btnHome" style="display:none;">&#8592; Hub</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== HUB SCREEN ==================== -->
+    <section id="screenHub" class="screen active">
+      <div class="hero-card">
+        <div class="hero-left">
+          <div class="eyebrow">STELLAR BLUE EDITION · TOPICS 2–5</div>
+          <h1>Master Form 3 Biology by Playing.</h1>
+          <p class="hero-desc">
+            Active recall, interactive clickable diagrams, blood-flow &amp; procedure sequencing, a live microscope simulator, and a Red-Pen Exam Trap Boss Rush—built directly from your Term 1 notes &amp; graded tests.
+          </p>
+          <div class="hero-actions">
+            <button class="btn primary lg" id="btnQuickPlay">&#9654; Quick Recall Arena</button>
+            <button class="btn accent lg" id="btnWeakPractice" disabled>&#9889; Drill Weak Spots (<span id="weakBtnCount">0</span>)</button>
+            <button class="btn ghost sm" id="btnResetProgress" title="Reset saved progress">Reset</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="mastery-ring-wrap">
+            <svg viewBox="0 0 120 120" class="mastery-ring">
+              <circle cx="60" cy="60" r="50" class="ring-bg" />
+              <circle cx="60" cy="60" r="50" class="ring-fg" id="masteryArc" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+            </svg>
+            <div class="mastery-center">
+              <strong id="masteryPct">0%</strong>
+              <span>MASTERY</span>
+            </div>
+          </div>
+          <div class="topic-bars" id="topicBars"></div>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Choose a Training Mode</h2>
+      <div class="modes-grid">
+        <article class="mode-card" data-mode="arena">
+          <div class="mode-badge">MODE 01 · SPACED REPETITION</div>
+          <div class="mode-icon">&#9889;</div>
+          <h3>Rapid-Fire Recall Arena</h3>
+          <p>44 exam-exact questions across Topics 2–5. Missed questions automatically re-enter your queue until you nail them!</p>
+          <div class="mode-footer">
+            <span class="chip">All 4 Topics</span>
+            <span class="chip">Combo Multiplier</span>
+          </div>
+        </article>
+
+        <article class="mode-card" data-mode="diagram">
+          <div class="mode-badge">MODE 02 · VISUAL MEMORY</div>
+          <div class="mode-icon">&#128300;</div>
+          <h3>Interactive Lab Blueprints</h3>
+          <p>Click the exact structure on live SVG diagrams: <strong>Light Microscope</strong>, <strong>Plant/Animal Cell (EM)</strong>, and <strong>Human Heart</strong>.</p>
+          <div class="mode-footer">
+            <span class="chip">3 Blueprints</span>
+            <span class="chip">30 Targets</span>
+          </div>
+        </article>
+
+        <article class="mode-card" data-mode="sequence">
+          <div class="mode-badge">MODE 03 · STEP ORDERING</div>
+          <div class="mode-icon">&#128279;</div>
+          <h3>Sequence &amp; Pathway Builder</h3>
+          <p>Assemble microscope steps, 7 levels of organization, onion slide prep, and the full <strong>Double Circulation</strong> blood path!</p>
+          <div class="mode-footer">
+            <span class="chip">6 Sequences</span>
+            <span class="chip">Blood Flow</span>
+          </div>
+        </article>
+
+        <article class="mode-card" data-mode="microscope">
+          <div class="mode-badge">MODE 04 · LIVE SIMULATOR</div>
+          <div class="mode-icon">&#127919;</div>
+          <h3>Microscope Viewport Lab</h3>
+          <p>Master <strong>180° image inversion</strong> (<code>Soar</code>, <code>≥</code>, T-arrow), <strong>slide-movement</strong> centring, and <strong>magnification</strong> speed math.</p>
+          <div class="mode-footer">
+            <span class="chip">Live Viewport</span>
+            <span class="chip">3 Mini-Drills</span>
+          </div>
+        </article>
+
+        <article class="mode-card boss-card" data-mode="boss">
+          <div class="mode-badge boss">MODE 05 · BOSS GAUNTLET</div>
+          <div class="mode-icon">&#128737;</div>
+          <h3>Red-Pen Exam Trap Boss Rush</h3>
+          <p>Judge 12 real student answers from graded tests! Spot the hidden teacher red-pen trap before your 3 shields break.</p>
+          <div class="mode-footer">
+            <span class="chip gold">12 Real Traps</span>
+            <span class="chip gold">Exact Wording</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 1: RECALL ARENA ==================== -->
+    <section id="screenArena" class="screen">
+      <div class="panel-top">
+        <div>
+          <span class="badge-pill" id="arenaModeTag">RECALL ARENA</span>
+          <h2 id="arenaTitle">Topic Recall Arena</h2>
+        </div>
+        <div class="filter-row" id="arenaFilters">
+          <button class="filter-btn active" data-topic="all">All Topics</button>
+          <button class="filter-btn" data-topic="t2">T2: Studying Bio</button>
+          <button class="filter-btn" data-topic="t3">T3: Microscope</button>
+          <button class="filter-btn" data-topic="t4">T4: Cells</button>
+          <button class="filter-btn" data-topic="t5">T5: Transport</button>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="arenaProgress"></div>
+      </div>
+      <div class="meta-bar">
+        <span id="arenaCounter">Question 1 / 12</span>
+        <span id="arenaCombo" class="combo-tag">Combo 1x</span>
+        <span id="arenaQueueNote" class="queue-note"></span>
+      </div>
+
+      <div class="question-card" id="arenaCard">
+        <div class="q-meta">
+          <span class="q-topic" id="arenaQTopic">Topic</span>
+          <span class="q-retry-pill" id="arenaRetryPill" style="display:none;">&#128260; Weak-Spot Retry</span>
+        </div>
+        <div class="q-prompt" id="arenaPrompt"></div>
+        <div class="choices-grid" id="arenaChoices"></div>
+        <div class="feedback-box" id="arenaFeedback" style="display:none;"></div>
+        <div class="card-actions">
+          <button class="btn primary" id="btnArenaNext" style="display:none;">Next Question &#8594;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: INTERACTIVE DIAGRAMS ==================== -->
+    <section id="screenDiagram" class="screen">
+      <div class="panel-top">
+        <div>
+          <span class="badge-pill">INTERACTIVE LAB BLUEPRINTS</span>
+          <h2>Click the Exact Structure on the Diagram</h2>
+        </div>
+        <div class="filter-row" id="diagramTabs">
+          <button class="filter-btn active" data-bp="microscope">Light Microscope</button>
+          <button class="filter-btn" data-bp="cell">Plant Cell (EM)</button>
+          <button class="filter-btn" data-bp="heart">Human Heart</button>
+        </div>
+      </div>
+
+      <div class="diagram-layout">
+        <div class="blueprint-stage">
+          <div class="target-banner" id="diagramPromptBox">
+            <span class="target-label">FIND &amp; CLICK:</span>
+            <strong id="diagramTargetText">Loading...</strong>
+            <div class="target-hint" id="diagramTargetHint"></div>
+          </div>
+          <div id="diagramSvgHost" class="svg-host"></div>
+          <div class="feedback-box" id="diagramFeedback" style="display:none;"></div>
+        </div>
+
+        <aside class="blueprint-side">
+          <div class="side-stat">
+            <span>Progress</span>
+            <strong id="diagramScore">0 / 0</strong>
+          </div>
+          <div class="side-stat">
+            <span>Accuracy</span>
+            <strong id="diagramAcc">100%</strong>
+          </div>
+          <div class="mode-toggle-box">
+            <label class="toggle-label">
+              <input type="checkbox" id="chkDiagramFunctionMode" checked />
+              <span>Ask by <strong>Exam Function</strong> (Harder &amp; better for memory!)</span>
+            </label>
+          </div>
+          <div class="discovered-list">
+            <div class="discovered-head">Identified Structures</div>
+            <ul id="diagramFoundList"></ul>
+          </div>
+          <button class="btn primary full" id="btnDiagramRestart">Shuffle Blueprint Round</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: SEQUENCE BUILDER ==================== -->
+    <section id="screenSequence" class="screen">
+      <div class="panel-top">
+        <div>
+          <span class="badge-pill">SEQUENCE &amp; PATHWAY BUILDER</span>
+          <h2 id="seqTitle">Assemble the Exact Order</h2>
+        </div>
+        <div class="filter-row" id="seqTabs"></div>
+      </div>
+
+      <div class="question-card">
+        <p class="seq-desc" id="seqDesc"></p>
+
+        <div class="seq-zone-label">YOUR SEQUENCE (Click a placed step to remove it):</div>
+        <div class="seq-slots" id="seqSlots"></div>
+
+        <div class="seq-zone-label">AVAILABLE STEPS (Click in exact biological order):</div>
+        <div class="seq-pool" id="seqPool"></div>
+
+        <div class="feedback-box" id="seqFeedback" style="display:none;"></div>
+
+        <div class="card-actions between">
+          <button class="btn ghost" id="btnSeqClear">Clear &amp; Shuffle</button>
+          <button class="btn primary" id="btnSeqCheck">Check Sequence &#10003;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 4: MICROSCOPE SIMULATOR ==================== -->
+    <section id="screenMicroscope" class="screen">
+      <div class="panel-top">
+        <div>
+          <span class="badge-pill">LIVE MICROSCOPE SIMULATOR</span>
+          <h2>Inversion, Slide Centring &amp; Magnification Lab</h2>
+        </div>
+        <div class="filter-row" id="microTabs">
+          <button class="filter-btn active" data-sub="slide">Slide Centring</button>
+          <button class="filter-btn" data-sub="invert">180&#176; Inversion</button>
+          <button class="filter-btn" data-sub="mag">Magnification Math</button>
+        </div>
+      </div>
+
+      <div class="micro-layout">
+        <div class="viewport-card">
+          <div class="viewport-ring">
+            <div class="eyepiece-view" id="microViewport"></div>
+          </div>
+          <div class="viewport-caption" id="microCaption">Circular Field of View (100&#215;)</div>
+        </div>
+
+        <div class="micro-controls-card">
+          <div class="q-meta">
+            <span class="q-topic" id="microTag">SLIDE MOVEMENT</span>
+            <span class="combo-tag" id="microScoreTag">Score: 0</span>
+          </div>
+          <div class="q-prompt" id="microPrompt"></div>
+          <div id="microInteractiveArea"></div>
+          <div class="feedback-box" id="microFeedback" style="display:none;"></div>
+          <div class="card-actions">
+            <button class="btn primary" id="btnMicroNext" style="display:none;">Next Lab Challenge &#8594;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 5: RED-PEN BOSS RUSH ==================== -->
+    <section id="screenBoss" class="screen">
+      <div class="panel-top">
+        <div>
+          <span class="badge-pill boss">RED-PEN EXAM TRAP BOSS RUSH</span>
+          <h2>Spot All 12 Real Teacher Corrections</h2>
+        </div>
+        <div class="shields-row" id="bossShields"></div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill boss-fill" id="bossProgress"></div>
+      </div>
+
+      <div class="question-card boss-stage" id="bossCard">
+        <div class="q-meta">
+          <span class="q-topic" id="bossCounter">TRAP 1 / 12</span>
+          <span class="tag-gold-pill">EXAM PAPER AUDIT</span>
+        </div>
+        <div class="exam-paper-snippet">
+          <div class="paper-q" id="bossExamQ"></div>
+          <div class="paper-student">
+            <span class="student-tag">STUDENT WROTE:</span>
+            <span id="bossStudentAns"></span>
+          </div>
+        </div>
+        <p class="boss-ask" id="bossAsk">Is this full marks, or does it trigger a Teacher Red-Pen Trap? Choose the exact marking outcome:</p>
+        <div class="choices-grid" id="bossChoices"></div>
+        <div class="feedback-box" id="bossFeedback" style="display:none;"></div>
+        <div class="card-actions">
+          <button class="btn primary" id="btnBossNext" style="display:none;">Next Exam Paper &#8594;</button>
+          <button class="btn accent" id="btnBossRetry" style="display:none;">Restart Boss Rush</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SUMMARY MODAL / CARD ==================== -->
+    <section id="screenSummary" class="screen">
+      <div class="summary-card">
+        <div class="summary-icon" id="summaryIcon">&#127942;</div>
+        <h2 id="summaryTitle">Round Complete!</h2>
+        <p id="summarySub" class="summary-sub"></p>
+        <div class="summary-stats">
+          <div class="sum-box"><span id="sumScore">0/0</span><label>Correct</label></div>
+          <div class="sum-box"><span id="sumAcc">0%</span><label>Accuracy</label></div>
+          <div class="sum-box"><span id="sumXp">+0</span><label>XP Earned</label></div>
+        </div>
+        <div id="summaryWeakNote" class="feedback-box info" style="display:none;text-align:left;margin-bottom:14px;"></div>
+        <div class="hero-actions center">
+          <button class="btn primary lg" id="btnSummaryAgain">Play Again</button>
+          <button class="btn accent lg" id="btnSummaryWeak" style="display:none;">Drill Missed Questions</button>
+          <button class="btn ghost lg" id="btnSummaryHub">Back to Hub</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    BIO PULSE · Form 3 Biology Term 1 (Topics 2–5) · Active Recall &amp; Spaced-Repetition Trainer
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
